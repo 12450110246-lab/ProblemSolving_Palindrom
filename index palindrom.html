@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aplikasi Cek Palindrom</title>
+
+<style>
+
+/* background halaman */
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+/* card utama */
+.container{
+background:white;
+padding:35px;
+border-radius:15px;
+width:380px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:fadeIn 1s;
+}
+
+/* animasi muncul */
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h2{
+margin-bottom:20px;
+}
+
+/* input */
+input{
+width:90%;
+padding:12px;
+font-size:16px;
+border-radius:6px;
+border:1px solid gray;
+margin-bottom:15px;
+}
+
+/* tombol */
+button{
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+margin:5px;
+}
+
+.cek{
+background:#4CAF50;
+color:white;
+}
+
+.reset{
+background:#f44336;
+color:white;
+}
+
+/* efek hover */
+button:hover{
+transform:scale(1.05);
+}
+
+/* hasil */
+#hasil{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* kata terbalik */
+#reverse{
+margin-top:10px;
+color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔍 Cek Palindrom</h2>
+
+<!-- input kata -->
+<input 
+type="text" 
+id="kata" 
+placeholder="Masukkan kata atau kalimat"
+onkeypress="enterCheck(event)"
+>
+
+<br>
+
+<!-- tombol cek -->
+<button class="cek" onclick="cekPalindrom()">Cek</button>
+
+<!-- tombol reset -->
+<button class="reset" onclick="resetInput()">Reset</button>
+
+<!-- hasil -->
+<div id="reverse"></div>
+<div id="hasil"></div>
+
+</div>
+
+<script>
+
+/* fungsi cek palindrom */
+function cekPalindrom(){
+
+let kata=document.getElementById("kata").value;
+
+/* validasi input kosong */
+if(kata===""){
+alert("Masukkan kata terlebih dahulu!");
+return;
+}
+
+/* normalisasi teks */
+let teks=kata.toLowerCase().replace(/\s/g,'');
+
+/* membalik teks */
+let balik=teks.split('').reverse().join('');
+
+/* tampilkan teks yang dibalik */
+document.getElementById("reverse").innerHTML=
+"Kata dibalik: <b>"+balik+"</b>";
+
+/* cek palindrom */
+if(teks===balik){
+
+document.getElementById("hasil").innerHTML=
+"✅ Ini adalah <span style='color:green'>PALINDROM</span>";
+
+}else{
+
+document.getElementById("hasil").innerHTML=
+"❌ Ini <span style='color:red'>BUKAN PALINDROM</span>";
+
+}
+
+}
+
+/* tombol reset */
+function resetInput(){
+
+document.getElementById("kata").value="";
+document.getElementById("hasil").innerHTML="";
+document.getElementById("reverse").innerHTML="";
+
+}
+
+/* cek dengan tombol enter */
+function enterCheck(event){
+
+if(event.key==="Enter"){
+cekPalindrom();
+}
+
+}
+
+</script>
+
+</body>
+</html>
